@@ -1,0 +1,192 @@
+Please make the following updates and improvements in the hotel management system for The Dream Residency. The implementation should be production-ready and properly structured for deployment on [Render](https://render.com?utm_source=chatgpt.com).
+
+# Booking Confirmation & Booking Management Flow
+
+1. Whenever a customer submits a booking request from the website, the booking should immediately be saved permanently in the database with “Pending” status, even before admin confirmation.
+2. Once the admin clicks “Confirm Booking,” the booking should automatically move into the “Confirmed Bookings” section.
+3. Inside the Confirmed Bookings section, the admin must be able to:
+
+   * Assign room number manually
+   * Edit customer details
+   * Upload/view guest documents
+   * Manage check-in and check-out operations
+   * Update booking status
+4. Remove the old room creation and room assignment workflow completely. Do not create separate room management logic anymore.
+5. During booking confirmation, create an “Assign Room” section where:
+
+   * The room type selected by the customer during booking is automatically displayed
+   * Admin only enters the room number manually
+6. The assigned room number must also reflect in:
+
+   * Booking details
+   * Reports
+   * Google Sheets entries
+   * Confirmation emails
+
+# Manual Booking System
+
+1. Add a “Create Manual Booking” option in the admin panel.
+2. This feature will be used for:
+
+   * Walk-in customers
+   * Phone-call bookings
+   * Offline bookings
+3. Manual booking form should include:
+
+   * Customer name
+   * Phone number
+   * Email
+   * Number of guests
+   * Room type
+   * Room number
+   * Check-in date
+   * Check-out date
+   * Payment details
+4. All manually created bookings should automatically be marked as “Confirmed.”
+
+# Confirmation Email Workflow
+
+1. When admin clicks “Confirm Booking,” show popup:
+
+   * “Send confirmation email to customer?”
+   * Proceed / Cancel
+2. If admin clicks Proceed:
+
+   * Send professional confirmation email
+   * Update booking status to Confirmed
+3. Confirmation email must include:
+
+   * Customer name
+   * Room type
+   * Room number
+   * Check-in/check-out dates
+   * Hotel contact details
+4. Email should also contain professional document upload section with message similar to:
+
+   * “To save your check-in time, you may upload your ID documents now.”
+   * “You may also submit the documents during check-in at the hotel.”
+5. Add a secure upload button or upload link inside the email.
+
+# Dynamic Guest Document Upload System
+
+1. Document upload fields must generate dynamically based on guest count.
+2. Example:
+
+   * 1 guest = 1 upload field
+   * 2 guests = 2 upload fields
+   * 4 guests = 4 upload fields
+3. Admin should also be able to:
+
+   * View uploaded documents
+   * Replace documents
+   * Add missing documents later
+4. Document upload should work both:
+
+   * From customer side
+   * From admin panel
+
+# Google Drive / OneDrive Integration
+
+1. Add a dedicated configuration section inside:
+
+   * `server.js`
+     OR
+   * Admin configuration file
+2. There should be a single variable where we can add:
+
+   * Google Drive base folder link
+     OR
+   * OneDrive base folder link
+3. For every confirmed booking:
+
+   * Automatically create separate customer folder
+   * Folder name should contain customer name and booking ID
+4. If booking has multiple guests:
+
+   * Store all guest documents inside same customer folder
+5. Every booking should generate unique folder link.
+6. Save this folder link in:
+
+   * Booking database
+   * Reports
+   * Google Sheets
+
+# Google Sheets Reporting System
+
+1. Integrate Google Sheets API.
+2. Automatically push all confirmed bookings into Google Sheet.
+3. System should automatically create new monthly sheet tabs:
+
+   * May-2026
+   * June-2026
+   * July-2026
+4. Report columns should include:
+
+   * Customer name
+   * Phone number
+   * Email
+   * Guest count
+   * Room type
+   * Room number
+   * Check-in date
+   * Check-out date
+   * Booking status
+   * Document folder link
+5. Reports must update automatically whenever booking details are edited.
+
+# Database & Backend Improvements
+
+1. Replace temporary memory storage completely.
+2. Use permanent database storage such as:
+
+   * [MongoDB Atlas](https://www.mongodb.com/atlas?utm_source=chatgpt.com)
+3. Use proper backend stack:
+
+   * Node.js
+   * Express.js
+   * MongoDB
+   * Multer (file uploads)
+   * Nodemailer (emails)
+   * Google Sheets API
+4. Ensure all data persists after:
+
+   * Login
+   * Server restart
+   * Render redeployment
+
+# Phone Number Improvements
+
+1. Phone field should allow only numeric input.
+2. Add country code dropdown selector.
+3. Default country code:
+
+   * +91
+4. Allow changing country codes dynamically.
+
+# Final Delivery Requirements
+
+1. After completing all updates, provide:
+
+   * Full updated project files
+   * Updated backend
+   * Updated frontend
+   * Database models
+   * Email templates
+   * Configuration files
+   * Documentation/setup instructions
+2. Include all updated folders and dependencies properly structured.
+3. Deliver complete project only in `.zip` format.
+4. Do NOT provide `.tar` format.
+5. Project should be directly ready for:
+
+   * GitHub upload
+   * Render deployment
+   * Production hosting
+6. Include clear setup instructions for:
+
+   * MongoDB connection
+   * SMTP email setup
+   * Google Sheets API
+   * Google Drive/OneDrive integration
+   * Environment variables
+   * Render deployment configuration
