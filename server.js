@@ -1134,7 +1134,7 @@ app.post('/api/booking-requests/:id/confirm', requireAdmin, async (req, res) => 
       emailResult = await sendMail({
         to: reqRow.email,
         subject: `Booking Confirmed – ${hotelName} (Booking #${bk.lastInsertRowid})`,
-        text: `Dear ${reqRow.name},\n\nYour booking at ${hotelName} is confirmed.\n\nBooking #${bk.lastInsertRowid}\nRoom Type: ${room_type}\nCheck-in: ${reqRow.check_in} at ${checkinTime}\nCheck-out: ${reqRow.check_out} (${nights} night${nights > 1 ? 's' : ''})\nGuests: ${reqRow.guests || 1}\nTotal: ₹${computedTotal.toLocaleString('en-IN')}\n\nContact us: ${phone}\n${address}\n\nWe look forward to welcoming you.\n— ${hotelName}`,
+        text: `Dear ${reqRow.name},\n\nYour booking at ${hotelName} is confirmed.\n\nBooking #${bk.lastInsertRowid}\nRoom Type: ${room_type}\nRoom Number: ${String(room_number).trim()}\nCheck-in: ${reqRow.check_in} at ${checkinTime}\nCheck-out: ${reqRow.check_out} (${nights} night${nights > 1 ? 's' : ''})\nGuests: ${reqRow.guests || 1}\nTotal: ₹${computedTotal.toLocaleString('en-IN')}\n\nContact us: ${phone}\n${address}\n\nWe look forward to welcoming you.\n— ${hotelName}`,
         html: `
           <div style="font-family:Georgia,serif;max-width:580px;margin:auto;padding:0;background:#fafaf7;color:#1f2937;">
             <div style="background:#1a3a5c;padding:28px 32px;text-align:center;">
